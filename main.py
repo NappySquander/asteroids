@@ -1,6 +1,7 @@
 import pygame
-from constants import SCREEN_WIDTH, SCREEN_HEIGHT 
+from constants import * 
 from logger import log_state
+from player import Player
 
 def main():
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
@@ -12,7 +13,8 @@ def main():
     clock = pygame.time.Clock()
     
     dt = 0
-
+    
+    player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2, PLAYER_RADIUS)
 
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     
@@ -24,8 +26,11 @@ def main():
                 return
         
         screen.fill("black")
+        player.draw(screen, "white", player.triangle(), LINE_WIDTH)
+
         pygame.display.flip()
         
+
         clock.tick(60)
         dt = clock.tick(60)/1000
 
